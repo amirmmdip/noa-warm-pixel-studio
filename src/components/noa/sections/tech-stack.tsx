@@ -32,7 +32,7 @@ export function TechStack() {
           {technologies.map((tech) => (
             <li key={tech.id} data-reveal className="tech-tile group">
               <TechMark id={tech.id} />
-              <span dir="ltr" className="mt-6 block text-base font-semibold">
+              <span className="mt-6 block text-base font-semibold">
                 {tech.name}
               </span>
               <span className="mt-1 block text-sm text-charcoal-muted">{dict.stack.roles[tech.id]}</span>

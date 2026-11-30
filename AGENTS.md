@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (NOA landing page)
+- Stack is TanStack Start (user asked for Next.js; not available on this platform). Keep one landing route at src/routes/index.tsx.
+- All copy lives in src/i18n/fa.ts and en.ts (typed by src/i18n/types.ts); components never hardcode text. Persian is the default and the server-rendered language.
+- Fonts go through the --font-primary CSS variable in src/styles.css; never set a font family in components, so the font can be swapped in one place.
+- Contact URLs and the site domain live in src/config/site.ts; portfolio images in src/config/portfolio.ts (demo entries keep isDemo: true and show a demo badge).
+- GSAP code lives in src/animations/ hooks, uses gsap.matchMedia with prefers-reduced-motion, and reverts on unmount. No smooth-scroll library.
+- Use logical properties (ps/pe, start/end, inset-inline) so layouts mirror correctly between RTL and LTR.
+- Growth estimator math is in src/lib/growth-estimate.ts with tests in src/test/; results are always labelled hypothetical.
